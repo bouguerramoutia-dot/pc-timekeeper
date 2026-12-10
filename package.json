@@ -1,6 +1,6 @@
 {
   "name": "pc-timekeeper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shutdown timers and weekly power schedules for Windows and macOS",
   "repository": { "type": "git", "url": "https://github.com/bouguerramoutia-dot/pc-timekeeper.git" },
   "main": "src/main.js",
@@ -8,8 +8,8 @@
     "start": "electron .",
     "test": "node test/smoke.js",
     "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js",
-    "dist:win": "electron-builder --win nsis",
-    "dist:mac": "electron-builder --mac dmg zip"
+    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:mac": "electron-builder --mac dmg zip --publish never"
   },
   "devDependencies": {
     "electron": "^34.0.0",
