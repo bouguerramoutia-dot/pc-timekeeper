@@ -1,6 +1,6 @@
 {
   "name": "pc-timekeeper",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shutdown timers and weekly power schedules for Windows and macOS",
   "repository": { "type": "git", "url": "https://github.com/bouguerramoutia-dot/pc-timekeeper.git" },
   "main": "src/main.js",

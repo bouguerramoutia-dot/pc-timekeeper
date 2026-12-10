@@ -32,6 +32,7 @@ jobs:
     runs-on: macos-latest
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         arch: [x64, arm64]
     steps:
