@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PC Timekeeper</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+  <header><div class="brand"><div class="mark">◷</div><div><h1>PC Timekeeper</h1><p>Power, on your schedule.</p></div></div><span class="platform" id="platform">DESKTOP APP</span></header>
+  <section class="hero"><div><div class="eyebrow">SIMPLE POWER CONTROL</div><h2>Make time work<br>for your computer.</h2><p>Set a one-time shutdown or build a weekly routine.</p></div><div class="orb"><span>⏻</span></div></section>
+  <div class="columns">
+    <section class="card"><div class="card-head"><div><span class="eyebrow">ONE-TIME</span><h3>Shutdown timer</h3></div><span class="badge">01</span></div><p class="muted">Choose how long your computer should stay on.</p>
+      <div class="duration"><label>Hours<input id="hours" type="number" min="0" max="168" value="1"></label><b>:</b><label>Minutes<input id="minutes" type="number" min="0" max="59" value="0"></label></div>
+      <div class="quick"><button data-min="30">30 min</button><button data-min="60">1 hour</button><button data-min="120">2 hours</button></div>
+      <div class="actions"><button class="primary" id="startTimer">Start countdown <span>→</span></button><button class="secondary" id="cancelTimer">Cancel</button></div><p class="status" id="timerStatus">No countdown active</p>
+    </section>
+    <section class="card"><div class="card-head"><div><span class="eyebrow">RECURRING</span><h3>Weekly schedule</h3></div><span class="badge">02</span></div><p class="muted">Choose weekdays and your daily wake and shutdown times.</p>
+      <div class="days" id="days"></div><div class="time-row"><label for="wakeTime">Wake / start at</label><input id="wakeTime" type="time" value="08:00"></div><div class="time-row"><label for="scheduleTime">Shutdown / stop at</label><input id="scheduleTime" type="time" value="23:00"></div>
+      <div class="actions"><button class="primary" id="saveSchedule">Save weekly schedule <span>→</span></button></div><p class="status" id="scheduleStatus">No weekly schedule saved</p>
+    </section>
+  </div>
+  <aside class="notice"><span class="notice-icon">i</span><div><strong>Wake schedule requirements</strong><p>Wake/start is configured through Windows Task Scheduler (wake from sleep only) or macOS pmset (wake/power-on where supported). Hardware, firmware, power settings and permissions can affect behavior. Weekly shutdowns run while this app is open; keep it running at the scheduled time.</p></div></aside>
+  <footer><span>PC TIMEKEEPER <b>·</b> EARLY ACCESS</span><span>Windows + macOS</span></footer>
+</main><script src="renderer.js"></script></body></html>
