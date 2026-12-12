@@ -75,6 +75,8 @@ async function main() {
     assert.ok(calls.at(-1).args.includes('/XML'));
     assert.ok(wakeXml.includes('<WakeToRun>true</WakeToRun>'));
     assert.ok(wakeXml.includes('<Monday/><Wednesday/><Sunday/>'));
+    assert.ok(wakeXml.includes('<WeeksInterval>1</WeeksInterval>'));
+    assert.ok(!wakeXml.includes('<DaysInterval>'));
     Object.defineProperty(process, 'platform', { configurable: true, value: 'darwin' });
     await invoke('schedule:wake', [0, 3, 6], '07:00');
     assert.equal(calls.at(-1).command, 'osascript');
@@ -92,7 +94,7 @@ async function main() {
 
     console.log('PASS: timer validation rejects unsafe ranges');
     console.log('PASS: invalid weekday schedules are rejected and valid schedules persist');
-    console.log('PASS: Windows wake task XML includes selected weekdays and WakeToRun');
+    console.log('PASS: Windows wake task XML has valid weekly recurrence, selected weekdays, and WakeToRun');
     console.log('PASS: macOS wake schedule formats pmset recurrence without running it');
     console.log('PASS: recurring weekday stop invokes the one-minute shutdown warning command');
     console.log('PASS: immediate shutdown command is invoked through the mocked OS layer');
