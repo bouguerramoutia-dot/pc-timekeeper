@@ -1,26 +1,56 @@
 {
-  "name": "pc-timekeeper",
-  "version": "0.1.4",
-  "description": "Shutdown timers and weekly power schedules for Windows and macOS",
-  "repository": { "type": "git", "url": "https://github.com/bouguerramoutia-dot/pc-timekeeper.git" },
-  "main": "src/main.js",
-  "scripts": {
-    "start": "electron .",
-    "test": "node test/smoke.js",
-    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js",
-    "dist:win": "electron-builder --win nsis --publish never",
-    "dist:mac": "electron-builder --mac dmg zip --publish never"
-  },
-  "devDependencies": {
-    "electron": "^34.0.0",
-    "electron-builder": "^25.1.8"
-  },
+  "author": "bouguerramoutia-dot",
   "build": {
     "appId": "com.pctimekeeper.app",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "build/icon.png"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    },
     "productName": "PC Timekeeper",
-    "files": ["src/**/*", "package.json"],
-    "directories": { "output": "release" },
-    "win": { "target": "nsis" },
-    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.utilities" }
-  }
+    "win": {
+      "icon": "build/icon.png",
+      "target": "nsis"
+    }
+  },
+  "description": "Shutdown timers and weekly power schedules for Windows and macOS",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "pc-timekeeper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bouguerramoutia-dot/pc-timekeeper.git"
+  },
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check scripts/generate-icon.js && node --check test/smoke.js",
+    "dist:mac": "npm run icon && electron-builder --mac dmg zip --publish never",
+    "dist:win": "npm run icon && electron-builder --win nsis --publish never",
+    "icon": "node scripts/generate-icon.js",
+    "start": "npm run icon && electron .",
+    "test": "node test/smoke.js"
+  },
+  "version": "0.2.0"
 }

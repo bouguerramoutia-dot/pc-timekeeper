@@ -3,8 +3,9 @@ contextBridge.exposeInMainWorld('timekeeper', {
   platform: () => ipcRenderer.invoke('platform'),
   startTimer: seconds => ipcRenderer.invoke('timer:start', seconds),
   cancelTimer: () => ipcRenderer.invoke('timer:cancel'),
+  timerStatus: () => ipcRenderer.invoke('timer:status'),
   listSchedules: () => ipcRenderer.invoke('schedule:list'),
-  saveSchedules: items => ipcRenderer.invoke('schedule:save', items),
-  scheduleWake: (days, time) => ipcRenderer.invoke('schedule:wake', days, time),
-  shutdownNow: () => ipcRenderer.invoke('power:shutdown-now')
+  saveSchedule: payload => ipcRenderer.invoke('schedule:save', payload),
+  clearSchedule: () => ipcRenderer.invoke('schedule:clear'),
+  scheduleOsStatus: () => ipcRenderer.invoke('schedule:os-status')
 });
