@@ -1,5 +1,7 @@
 # PC Timekeeper
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 An early-stage Electron desktop app for Windows and macOS: one-time shutdown
 countdowns plus a weekly wake/shutdown routine.
 
@@ -74,4 +76,17 @@ the first time.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Copyright (c) 2026 bouguerramoutia-dot
+
+PC Timekeeper is released under the [MIT License](LICENSE). In short: you may
+use, copy, modify, merge, publish, distribute, sublicense, and sell copies of
+this software, as long as the copyright notice and the license text are
+included in all copies or substantial portions of it.
+
+The software is provided "as is", without warranty of any kind, and the
+authors and copyright holders are not liable for any claim, damages, or other
+liability arising from its use. In particular, this app can shut down and wake
+your computer: save your work before a scheduled shutdown, and test schedules
+on non-critical hardware before relying on them. The MIT License does not
+grant any right to use the PC Timekeeper name or logo to endorse or promote
+derived products.
