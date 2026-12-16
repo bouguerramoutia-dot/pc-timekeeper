@@ -76,7 +76,7 @@ the first time.
 
 ## License
 
-Copyright (c) 2026 bouguerramoutia-dot
+Copyright (c) 2026 G.W.B
 
 PC Timekeeper is released under the [MIT License](LICENSE). In short: you may
 use, copy, modify, merge, publish, distribute, sublicense, and sell copies of

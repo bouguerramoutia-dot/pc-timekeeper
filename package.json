@@ -1,5 +1,5 @@
 {
-  "author": "bouguerramoutia-dot",
+  "author": "G.W.B",
   "build": {
     "appId": "com.pctimekeeper.app",
     "directories": {
@@ -42,7 +42,7 @@
   "name": "pc-timekeeper",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bouguerramoutia-dot/pc-timekeeper.git"
+    "url": "https://github.com/gwb-forge/pc-timekeeper.git"
   },
   "scripts": {
     "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check scripts/generate-icon.js && node --check test/smoke.js",
